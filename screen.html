@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nadi Terra - Solo Region Precision Agriculture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#65655c",
+                        "surface-dim": "#e5e3d7",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#4b3d2d",
+                        "on-primary-fixed": "#1e4820",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3b653a",
+                        "inverse-surface": "#0e0e0b",
+                        "tertiary-fixed": "#d9a777",
+                        "on-primary-container": "#315b31",
+                        "primary-fixed": "#bfefb8",
+                        "on-tertiary-fixed-variant": "#53320b",
+                        "on-background": "#383830",
+                        "secondary": "#726250",
+                        "on-tertiary-container": "#482904",
+                        "surface-tint": "#446e42",
+                        "tertiary-fixed-dim": "#ca9a6b",
+                        "primary": "#446e42",
+                        "surface-bright": "#fdffda",
+                        "error": "#ae4025",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b1e1ab",
+                        "primary-dim": "#386237",
+                        "on-error-container": "#6e1400",
+                        "tertiary": "#845c32",
+                        "on-secondary-container": "#5f4f3e",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#bfefb8",
+                        "outline": "#828177",
+                        "surface-container-low": "#fcf9f0",
+                        "secondary-container": "#f5dfc8",
+                        "surface-container-highest": "#eae8dd",
+                        "secondary-fixed": "#f5dfc8",
+                        "surface-container": "#f6f4ea",
+                        "outline-variant": "#bbbaaf",
+                        "background": "#fdffda",
+                        "inverse-primary": "#cafbc3",
+                        "surface-container-high": "#f0eee3",
+                        "error-dim": "#791903",
+                        "on-tertiary-fixed": "#271300",
+                        "tertiary-dim": "#765028",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#9f9d97",
+                        "secondary-fixed-dim": "#e7d1bb",
+                        "on-secondary-fixed-variant": "#695947",
+                        "surface-variant": "#eae8dd",
+                        "tertiary-container": "#d9a777",
+                        "secondary-dim": "#655644",
+                        "error-container": "#fd795a",
+                        "on-surface": "#383830",
+                        "surface": "#fdffda"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                        label: ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fdffda; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Manrope', sans-serif; }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #446e42;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #bbbaaf;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-on-surface flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-full docked full-width top-0 z-50 no-border bg-[#f6f4ea] dark:bg-stone-900 flat no-shadows hidden md:flex">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-['Manrope'] font-black text-[#446e42] dark:text-[#bfefb8] tracking-tighter">
+                The Cultivated Canvas
+            </div>
+<div class="flex gap-6 font-['Manrope'] font-bold tracking-tight">
+<a class="text-[#383830]/60 dark:text-stone-400 font-medium hover:text-[#446e42] hover:bg-[#f6f4ea] dark:hover:bg-stone-800 rounded-full transition-all px-3 py-1" href="#">Dashboard</a>
+<a class="text-[#383830]/60 dark:text-stone-400 font-medium hover:text-[#446e42] hover:bg-[#f6f4ea] dark:hover:bg-stone-800 rounded-full transition-all px-3 py-1" href="#">Analytics</a>
+<a class="text-[#446e42] dark:text-[#bfefb8] font-bold border-b-2 border-[#446e42] pb-1 px-3 py-1 Active: scale-95 duration-150" href="#">Field Maps</a>
+<a class="text-[#383830]/60 dark:text-stone-400 font-medium hover:text-[#446e42] hover:bg-[#f6f4ea] dark:hover:bg-stone-800 rounded-full transition-all px-3 py-1" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[#446e42] dark:text-[#bfefb8]">
+<button class="p-2 hover:bg-[#f6f4ea] dark:hover:bg-stone-800 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f6f4ea] dark:hover:bg-stone-800 rounded-full transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden ml-2 border-2 border-surface-container-high">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMSiE8URDGqNasjKMC0LSkHsKL_iSbxCQqbUj0apCRHVKtBWJyl5MpXYHnJlXEYN1a8H0YFcf64nbIztYBu9UZx2FLWASOg1kMKn3n9uJDFdEw4jd1xNAdl7honRdYhARXqoSdtwo6Hn-aFqQAN9yxW07LO276X_lk5Aqwjoi6B8D9l6choSZjN84UlnxbZfKaXlN87wEOdRSFFSy2NWGeOLU7JdznPLGKPty4M_HsDTGko51HGDpyo8JLLGol2tJhW5VnxorszxxC"/>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 relative overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-8 z-40 bg-[#f6f4ea] dark:bg-stone-900 h-screen w-72 rounded-r-[3rem] overflow-hidden tonal-shift no-border shadow-2xl shadow-[#383830]/5 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">agriculture</span>
+</div>
+<div>
+<h2 class="text-lg font-['Manrope'] font-bold text-[#446e42]">Terrace Layers</h2>
+<p class="text-xs text-on-surface-variant">Active GIS Filters</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 font-['Plus_Jakarta_Sans'] text-sm">
+<!-- Filters -->
+<div class="space-y-6">
+<div class="bg-surface-container-low rounded-xl p-4">
+<label class="flex items-center gap-3 mb-2 font-medium text-on-surface cursor-pointer text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2">
+<input checked="" class="text-primary focus:ring-primary h-4 w-4 bg-surface-container-highest border-outline-variant" name="layer" type="radio"/>
+<span class="material-symbols-outlined text-xl">opacity</span>
+<span>Nitrogen (N)</span>
+</label>
+<div class="pl-10 pr-2">
+<input class="w-full" max="100" min="0" type="range" value="45"/>
+<div class="flex justify-between text-xs text-on-surface-variant mt-1"><span>0</span><span>100 mg/kg</span></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<label class="flex items-center gap-3 mb-2 font-medium text-on-surface cursor-pointer text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2 hover:translate-x-1 transition-transform duration-300">
+<input class="text-primary focus:ring-primary h-4 w-4 bg-surface-container-highest border-outline-variant" name="layer" type="radio"/>
+<span class="material-symbols-outlined text-xl">tapas</span>
+<span>Phosphorus (P)</span>
+</label>
+<div class="pl-10 pr-2">
+<input class="w-full" max="50" min="0" type="range" value="12"/>
+<div class="flex justify-between text-xs text-on-surface-variant mt-1"><span>0</span><span>50 mg/kg</span></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<label class="flex items-center gap-3 mb-2 font-medium text-on-surface cursor-pointer text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2 hover:translate-x-1 transition-transform duration-300">
+<input class="text-primary focus:ring-primary h-4 w-4 bg-surface-container-highest border-outline-variant" name="layer" type="radio"/>
+<span class="material-symbols-outlined text-xl">grain</span>
+<span>Potassium (K)</span>
+</label>
+<div class="pl-10 pr-2">
+<input class="w-full" max="300" min="0" type="range" value="150"/>
+<div class="flex justify-between text-xs text-on-surface-variant mt-1"><span>0</span><span>300 mg/kg</span></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<label class="flex items-center gap-3 mb-2 font-medium text-on-surface cursor-pointer text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2 hover:translate-x-1 transition-transform duration-300">
+<input class="text-primary focus:ring-primary h-4 w-4 bg-surface-container-highest border-outline-variant" name="layer" type="radio"/>
+<span class="material-symbols-outlined text-xl">thermostat</span>
+<span>Temperature</span>
+</label>
+<div class="pl-10 pr-2">
+<input class="w-full" max="40" min="15" type="range" value="28"/>
+<div class="flex justify-between text-xs text-on-surface-variant mt-1"><span>15</span><span>40 °C</span></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<label class="flex items-center gap-3 mb-2 font-medium text-on-surface cursor-pointer text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2 hover:translate-x-1 transition-transform duration-300">
+<input class="text-primary focus:ring-primary h-4 w-4 bg-surface-container-highest border-outline-variant" name="layer" type="radio"/>
+<span class="material-symbols-outlined text-xl">water_drop</span>
+<span>Humidity</span>
+</label>
+<div class="pl-10 pr-2">
+<input class="w-full" max="100" min="0" type="range" value="75"/>
+<div class="flex justify-between text-xs text-on-surface-variant mt-1"><span>0</span><span>100 %</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold hover:bg-primary-dim transition-colors mb-4 bg-gradient-to-tr from-primary to-primary-container">
+                    Export Data
+                </button>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors text-[#383830]/70 dark:text-stone-400 hover:bg-[#eae8dd] dark:hover:bg-stone-800 rounded-full mx-2 px-3 py-2" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium text-sm">Help Center</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas (Map Area) -->
+<main class="flex-1 relative md:ml-72 bg-surface-dim">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-multiply" data-alt="aerial satellite view of agricultural fields and river networks in lush green and earth tones" data-location="Surakarta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjku3RtIOCPbDXSdHK6xd2wRHMbD-9mhS2HNn19wEAtp4Or2df5eqUGIr9-vHwZ0DaYYNPlojB9i70HZw-FxgeEzPqI3i5sWCrlgeUC38-E0YlsV0tl5HqxYBI416W1I848gogwmEqQe1RtQhIx1QW0gSwAojWUs2TX9Hh6F0dlf8w3xI8rtHxRme1w55DaWRam7H7yxZR9IiDiAv0dhSFHGv24Dd5uxdA-7zSZY-t42GytRjdrSwjx56itp3GWaTZjbYblF8ak6qz');">
+</div>
+<!-- Simulated Grid Overlay (CSS Gradient pattern) -->
+<div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: linear-gradient(#446e42 1px, transparent 1px), linear-gradient(90deg, #446e42 1px, transparent 1px); background-size: 100px 100px;">
+</div>
+<!-- Selected Cell Highlight -->
+<div class="absolute top-1/2 left-1/3 w-[100px] h-[100px] border-4 border-primary bg-primary/20 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"></div>
+<!-- Floating Map Controls -->
+<div class="absolute top-6 right-6 flex flex-col gap-3 z-20">
+<button class="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">remove</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors mt-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- Floating Popup Card (Selected Cell Data) -->
+<div class="absolute top-1/2 left-1/3 transform translate-x-16 -translate-y-1/2 z-30 w-80 bg-surface/90 backdrop-blur-xl rounded-xl shadow-[0_20px_60px_rgb(56,56,48,0.12)] p-6 overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Grid Cell 42A</h3>
+<p class="text-xs text-on-surface-variant font-medium">Solo Region • Agronomy Data</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div class="bg-surface-container-low rounded-lg p-3">
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold block mb-1">Nitrogen</span>
+<span class="font-headline font-extrabold text-lg text-primary">45 <span class="text-xs font-normal">mg/kg</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold block mb-1">Phosphorus</span>
+<span class="font-headline font-extrabold text-lg text-on-surface">12 <span class="text-xs font-normal">mg/kg</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold block mb-1">Potassium</span>
+<span class="font-headline font-extrabold text-lg text-on-surface">150 <span class="text-xs font-normal">mg/kg</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold block mb-1">Environment</span>
+<span class="font-headline font-bold text-sm text-on-surface block">28°C <span class="text-on-surface-variant">|</span> 75%<span class="text-[10px] font-normal material-symbols-outlined align-middle ml-1">water_drop</span></span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between bg-primary-container/30 rounded-full px-4 py-2">
+<span class="text-xs font-bold text-on-surface">Suitability</span>
+<span class="bg-primary-container text-on-primary-container text-xs font-bold px-2 py-1 rounded-full">S1 (Highly Suitable)</span>
+</div>
+<div class="flex items-center justify-between bg-tertiary-container/20 rounded-full px-4 py-2">
+<span class="text-xs font-bold text-on-surface">Recommendation</span>
+<span class="text-tertiary font-bold text-sm">Rice</span>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Panel (Region Summary) -->
+<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 w-11/12 max-w-2xl bg-surface-container-highest/85 backdrop-blur-2xl rounded-xl shadow-[0_30px_60px_rgb(56,56,48,0.1)] p-6 flex items-center justify-between">
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-1">Region Summary</h4>
+<p class="text-sm text-on-surface-variant font-medium">Surakarta Overview</p>
+</div>
+<div class="flex gap-6">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-black text-primary">65%</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant">S1 (Ideal)</span>
+</div>
+<div class="w-px bg-outline-variant/30 h-10 self-center"></div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-black text-secondary">25%</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant">S2 (Mod.)</span>
+</div>
+<div class="w-px bg-outline-variant/30 h-10 self-center"></div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-black text-on-surface-variant">10%</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant">N (Unsuitable)</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-4 py-2 border border-outline-variant/20 flex flex-col justify-center">
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1 block">Top Recommended</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">grass</span>
+<span class="font-headline font-bold text-tertiary">Rice</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
