@@ -1,7 +1,21 @@
+/**
+ * @file PopupCard.jsx
+ * @description Detail card component that displays environmental data and recommendations for a selected district.
+ */
+
 import React from 'react';
 
+/**
+ * Popup component for showing district details.
+ * 
+ * @param {Object} props
+ * @param {Object|null} props.data - The district data to display.
+ * @param {function} props.onClose - Callback to close the popup.
+ * @returns {JSX.Element|null}
+ */
 const PopupCard = ({ data, onClose }) => {
   if (!data) return null;
+
 
   return (
     <div className="absolute top-1/2 left-1/3 transform translate-x-16 -translate-y-1/2 z-30 w-80 bg-surface/90 backdrop-blur-xl rounded-xl shadow-[0_20px_60px_rgb(56,56,48,0.12)] p-6 overflow-hidden">

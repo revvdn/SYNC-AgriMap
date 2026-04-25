@@ -1,9 +1,27 @@
+/**
+ * @file Sidebar.jsx
+ * @description Sidebar component for layer selection and environmental controls.
+ */
+
 import React from 'react';
 
+/**
+ * Sidebar component containing layer selection radio buttons and range indicators.
+ * 
+ * @param {Object} props
+ * @param {string} props.activeLayer - Currently selected map layer.
+ * @param {function} props.setActiveLayer - State setter for the active layer.
+ * @returns {JSX.Element}
+ */
 const Sidebar = ({ activeLayer, setActiveLayer }) => {
+  /**
+   * Handles the change event for layer selection.
+   * @param {string} layer - The name of the layer to activate.
+   */
   const handleLayerChange = (layer) => {
     setActiveLayer(layer);
   };
+
 
   return (
     <aside className="fixed left-0 top-0 h-full flex flex-col py-8 z-40 bg-[#f6f4ea] dark:bg-stone-900 w-72 rounded-r-[3rem] overflow-hidden tonal-shift no-border shadow-2xl shadow-[#383830]/5 hidden md:flex">

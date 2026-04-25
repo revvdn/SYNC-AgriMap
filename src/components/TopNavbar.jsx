@@ -1,5 +1,15 @@
+/**
+ * @file TopNavbar.jsx
+ * @description Global navigation bar component.
+ */
+
 import React from 'react';
 
+/**
+ * Top navigation bar featuring the application title and user profile actions.
+ * 
+ * @returns {JSX.Element}
+ */
 const TopNavbar = () => {
   return (
     <nav className="flex justify-between items-center w-full px-8 py-4 max-w-full docked full-width top-0 z-50 no-border bg-[#f6f4ea] dark:bg-stone-900 flat no-shadows hidden md:flex">

@@ -1,5 +1,15 @@
+/**
+ * @file BottomPanel.jsx
+ * @description Floating summary panel for regional agricultural statistics.
+ */
+
 import React from 'react';
 
+/**
+ * Bottom panel that displays high-level suitability statistics for the entire region.
+ * 
+ * @returns {JSX.Element}
+ */
 const BottomPanel = () => {
   return (
     <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 w-11/12 max-w-2xl bg-surface-container-highest/85 backdrop-blur-2xl rounded-xl shadow-[0_30px_60px_rgb(56,56,48,0.1)] p-6 flex items-center justify-between">

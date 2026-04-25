@@ -1,11 +1,24 @@
+/**
+ * @file MapContainer.jsx
+ * @description Core mapping component using React-Leaflet.
+ * Renders GeoJSON layers for Solo districts and handles spatial interactions.
+ */
+
 import React, { useEffect, useRef } from 'react';
 import { MapContainer as LeafletMap, TileLayer, GeoJSON, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
-// Solo region coordinates approx
+/**
+ * Approximate center coordinates for Surakarta (Solo), Indonesia.
+ * @constant {number[]}
+ */
 const center = [-7.5666, 110.8166];
 
-// Mock GeoJSON for 5 Kecamatan in Solo
+/**
+ * Mock GeoJSON data representing 5 Kecamatan (Districts) in Solo.
+ * In production, this should be fetched from a GIS server or static JSON file.
+ * @constant {Object}
+ */
 const soloGeoJSON = {
   type: "FeatureCollection",
   features: [
@@ -37,8 +50,14 @@ const soloGeoJSON = {
   ]
 };
 
-// Helper to calculate suitability and recommendation based on data
+/**
+ * Calculates agricultural suitability and crop recommendations based on district data.
+ * 
+ * @param {Object} data - The environmental properties of a district.
+ * @returns {Object} An object containing 'suitability' (string) and 'recommendation' (string).
+ */
 const calculateSuitability = (data) => {
+  // Weighted score calculation
   const score = (0.25 * data.nitrogen) + (0.25 * data.phosphorus) + (0.25 * data.potassium) + (0.15 * data.temperature) + (0.10 * data.humidity);
   
   let suitability = 'N (Unsuitable)';
@@ -52,6 +71,13 @@ const calculateSuitability = (data) => {
   return { suitability, recommendation };
 };
 
+/**
+ * Determines the map polygon color based on the value of the active data layer.
+ * 
+ * @param {number} value - The numeric value of the attribute.
+ * @param {string} layer - The name of the active layer (e.g., 'nitrogen').
+ * @returns {string} Hex color code.
+ */
 const getColorForLayer = (value, layer) => {
   let ratio = 0;
   if (layer === 'nitrogen') ratio = value / 100;
@@ -60,31 +86,57 @@ const getColorForLayer = (value, layer) => {
   else if (layer === 'temperature') ratio = (value - 15) / 25;
   else if (layer === 'humidity') ratio = value / 100;
 
-  if (ratio > 0.66) return '#446e42'; // High - Green (Primary)
-  if (ratio > 0.33) return '#d9a777'; // Medium - Yellow/Orange (Tertiary Container)
-  return '#ae4025'; // Low - Red (Error)
+  if (ratio > 0.66) return '#446e42'; // High - Green
+  if (ratio > 0.33) return '#d9a777'; // Medium - Yellow/Orange
+  return '#ae4025'; // Low - Red
 };
 
+/**
+ * Custom map controls component for zoom and location reset.
+ * 
+ * @returns {JSX.Element}
+ */
 const MapControls = () => {
   const map = useMap();
   return (
     <div className="absolute top-6 right-6 flex flex-col gap-3 z-[1000]">
-      <button onClick={() => map.zoomIn()} className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors">
+      <button 
+        onClick={() => map.zoomIn()} 
+        className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors"
+        title="Zoom In"
+      >
         <span className="material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1"}}>add</span>
       </button>
-      <button onClick={() => map.zoomOut()} className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors">
+      <button 
+        onClick={() => map.zoomOut()} 
+        className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors"
+        title="Zoom Out"
+      >
         <span className="material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1"}}>remove</span>
       </button>
-      <button onClick={() => map.setView(center, 12)} className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors mt-4">
+      <button 
+        onClick={() => map.setView(center, 12)} 
+        className="w-12 h-12 bg-surface-container-highest/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow-[0_8px_30px_rgb(56,56,48,0.08)] hover:bg-surface-container transition-colors mt-4"
+        title="Reset View"
+      >
         <span className="material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1"}}>my_location</span>
       </button>
     </div>
   );
 };
 
+/**
+ * GeoJSON layer component that renders district boundaries and handles styling updates.
+ * 
+ * @param {Object} props
+ * @param {string} props.activeLayer - Currently selected data layer.
+ * @param {string|null} props.selectedCellId - Name of the currently selected district.
+ * @param {function} props.onCellClick - Callback when a district is clicked.
+ */
 const GeoJSONLayer = ({ activeLayer, selectedCellId, onCellClick }) => {
   const geoJsonRef = useRef(null);
 
+  // Update styles when active layer or selection changes
   useEffect(() => {
     if (geoJsonRef.current) {
       geoJsonRef.current.eachLayer((layer) => {
@@ -119,6 +171,14 @@ const GeoJSONLayer = ({ activeLayer, selectedCellId, onCellClick }) => {
   );
 };
 
+/**
+ * Main Map Container component.
+ * 
+ * @param {Object} props
+ * @param {string} props.activeLayer - The currently active data layer.
+ * @param {function} props.onCellSelect - Callback for district selection.
+ * @param {Object|null} props.selectedCell - Data of the currently selected district.
+ */
 const MapContainer = ({ activeLayer, onCellSelect, selectedCell }) => {
   return (
     <div className="absolute inset-0 z-0 bg-surface-dim">
@@ -140,3 +200,4 @@ const MapContainer = ({ activeLayer, onCellSelect, selectedCell }) => {
 };
 
 export default MapContainer;
+
