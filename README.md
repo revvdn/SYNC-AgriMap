@@ -1,4 +1,4 @@
-# React + Vite
+this my school project btw, dont be serious😁
 # SYNC-AgriMap
 
 ## Description
